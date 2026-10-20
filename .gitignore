@@ -41,6 +41,10 @@ node_modules/
 out/
 .vercel/
 
+# Runtime order artifacts
+data/orders/*.pdf
+!data/orders/.gitkeep
+
 # OS / IDE
 .DS_Store
 *.swp

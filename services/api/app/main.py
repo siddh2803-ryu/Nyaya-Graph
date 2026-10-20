@@ -19,7 +19,7 @@ from sqlalchemy import text
 
 from app.db.session import engine, SessionLocal, REPO_ROOT
 from app.db.models import Base
-from app.routers import session, admin
+from app.routers import session, admin, cases, orders
 
 
 @asynccontextmanager
@@ -116,6 +116,8 @@ async def global_exception_handler(request: Request, exc: Exception):
 # Include Routers
 app.include_router(session.router)
 app.include_router(admin.router)
+app.include_router(cases.router)
+app.include_router(orders.router)
 
 
 @app.get("/")
