@@ -1,0 +1,28 @@
+{
+  "qr_string": "NG1:eNqlkktvozAQx78K8jVlY4N5ReqBlCQlDc2bNqxWyIBDyMMkhkCh6ndfs9vzXnZ8sGb8m4f-408QURYfwiwBA-DMnp9kZyhDDB5AjDATse6SK9QFSEHDmPFvECLBmYqFZAUqunjPiuJOk5CUAuhCMoIyUjYIDlQ4gDAQyJmSihZg8BNMqvO8n1S6Ywxf-sus9U7BdeLHZJ3NPN-CHhtWuKpb3V3WjyIR3ttgt0p06pWn7W6aNgpno_PMf1_ffD0fp3NHxz3uDbH3B3fS26T3Fii1b6aTVRtFnk63p22EtSP0HWjPY16xwG53L9sOHzWoVZJcwwHjzHB7MblQdbm8nk9wkbKPNVtAxY3u09Z2O_ziviz84y19JdzfWrazm8HreLrhziVqDaop5rrW28WJpkn8CH4JnvLTmYY8zztpDKTFcYyiCGNT1yOCkAVhZGJtTwyaxDhCcL_H0FKQRVBkUIpVlZqJauLEoLrWrSa_gsEnyMBAfQBCTQDVfx-R0nW2EzljJeXZRSpK0kgpJ8JNpOIeHWlcSmUuJfSaF1kp5XtpVfyQNNiZVGflIWOSISWkKcCXGIAnlP_9M_OVI39vGyky7D7KlXDKypDlCQ0PpDh0E_6niapFlopCvecmd4uak8rctfql2bw1W2szxkOd7LxaYfVxxFJyfjr1px-a0wQpH79NG5S5ah5sXTb33p_rV36Nl2n91OfEmptua6eP3VqFJiUN6X4vtBCd3NfNaOV64Xpj78LJyhauI6gKDNDXb0I68Bw",
+  "qr_byte_length": 779,
+  "decoded_expected": {
+    "bench_id": "DLHC-DB-04",
+    "c14n": "c14n-v1",
+    "case_cnr": "DLHC01-048291-2026",
+    "issued_at": "2026-10-12T10:30:00Z",
+    "leaves": [
+      "GvlO/dv6D7BK/QizMkZpGVcaSiLMV90MnBv4vwz6IQw=",
+      "0uzZYRd6eMtkUYJgy2rnElLVXSqV6oFgOD64+rMB4Mw=",
+      "DgqG+WZ2wV8gGRzbbM6eUkUb45j0VD0AOcrvnZAzYKU=",
+      "Ey1z2do54Znrn7I+came3QQplk0PgnxSnP02IbuJzAI=",
+      "mIKPVjqgNarVU9ADYL0pFJTrDmbz7e528Sw6zPkegdc="
+    ],
+    "merkle_root": "715ccc1bb44866ba11900b845fa7edc4b10ff409219a1b7ee433e8d384d7e654",
+    "op": {
+      "i": 3,
+      "s": "03030303030303030303030303030303",
+      "t": "Ad-interim stay granted subject to deposit of Rs. 500000 within 7 days"
+    },
+    "order_id": "ORD-2026-1012-01",
+    "parent_node_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "sig": "+HyoIswrav8Yz6myTWyU9TF4B6aYMw2nwjEngalCk/Jx5DyZgrFWJy1iI3oZUInOMXHwNrpcQgwC/ra9O8IzAg==",
+    "state_effect": "INTERIM_STAY_GRANTED",
+    "v": 1
+  }
+}

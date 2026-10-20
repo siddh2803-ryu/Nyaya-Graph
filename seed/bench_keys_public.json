@@ -1,0 +1,11 @@
+[
+  {
+    "bench_id": "DLHC-DB-04",
+    "court_name": "High Court of Delhi, Division Bench IV",
+    "ed25519_public_key_hex": "e3e815b85d33772a2ff96342d688d5d8d071f2ac3f4018c0a1bbae5d956a264f",
+    "key_status": "ACTIVE",
+    "valid_from": "2026-01-01T00:00:00Z",
+    "valid_to": null,
+    "revoked_at": null
+  }
+]

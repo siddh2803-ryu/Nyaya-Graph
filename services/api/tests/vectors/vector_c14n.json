@@ -1,0 +1,22 @@
+[
+  {
+    "input": "   Deposit   \u20b9 5,00,000   within \u00a0 7 days!   ",
+    "expected": "deposit inr 500000 within 7 days!"
+  },
+  {
+    "input": "\u201cInterim stay\u201d \u2013 Rs. 50,000 (INR) in case \u0928\u0902. \u0967\u0968\u0969\u096a",
+    "expected": "\"interim stay\" - inr 50000 ( inr ) in case \u0928\u0902. 1234"
+  },
+  {
+    "input": "Rs.100 and Rs 200 and INR 300 and \u20b9400",
+    "expected": "inr 100 and inr 200 and inr 300 and inr 400"
+  },
+  {
+    "input": "Mixed Case WITH NEWLINES \n\n AND \t TABS",
+    "expected": "mixed case with newlines and tabs"
+  },
+  {
+    "input": "No digits or currency: Just plain text",
+    "expected": "no digits or currency: just plain text"
+  }
+]

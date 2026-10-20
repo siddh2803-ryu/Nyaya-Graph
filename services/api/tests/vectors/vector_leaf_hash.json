@@ -1,0 +1,8 @@
+{
+  "order_id": "ORD-2026-1012-01",
+  "clause_index": 0,
+  "salt_hex": "0102030405060708090a0b0c0d0e0f10",
+  "clause_text": "IN THE HIGH COURT OF DELHI AT NEW DELHI",
+  "c14n_text": "in the high court of delhi at new delhi",
+  "expected_leaf_hash_hex": "8a1c9c04a2c76c4592ae8a91ac731c41251e1b928d61a24c6e897d0e654386ad"
+}

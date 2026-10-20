@@ -1,0 +1,17 @@
+{
+  "private_key_hex": "0101010101010101010101010101010101010101010101010101010101010101",
+  "public_key_hex": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+  "payload": {
+    "v": 1,
+    "c14n": "c14n-v1",
+    "case_cnr": "DLHC01-048291-2026",
+    "order_id": "ORD-2026-1012-01",
+    "bench_id": "DLHC-DB-04",
+    "merkle_root": "715ccc1bb44866ba11900b845fa7edc4b10ff409219a1b7ee433e8d384d7e654",
+    "parent_node_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "state_effect": "INTERIM_STAY_GRANTED",
+    "issued_at": "2026-10-12T10:30:00Z"
+  },
+  "canonical_json_str": "{\"bench_id\":\"DLHC-DB-04\",\"c14n\":\"c14n-v1\",\"case_cnr\":\"DLHC01-048291-2026\",\"issued_at\":\"2026-10-12T10:30:00Z\",\"merkle_root\":\"715ccc1bb44866ba11900b845fa7edc4b10ff409219a1b7ee433e8d384d7e654\",\"order_id\":\"ORD-2026-1012-01\",\"parent_node_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"state_effect\":\"INTERIM_STAY_GRANTED\",\"v\":1}",
+  "expected_signature_b64": "+HyoIswrav8Yz6myTWyU9TF4B6aYMw2nwjEngalCk/Jx5DyZgrFWJy1iI3oZUInOMXHwNrpcQgwC/ra9O8IzAg=="
+}

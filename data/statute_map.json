@@ -1,0 +1,72 @@
+[
+  {
+    "legacy_act": "Indian Penal Code, 1860",
+    "legacy_act_short": "IPC",
+    "legacy_section": "302",
+    "new_act": "Bharatiya Nyaya Sanhita, 2023",
+    "new_act_short": "BNS",
+    "new_section": "103",
+    "title": "Punishment for murder",
+    "explanation": "IPC Section 302 corresponds to Section 103 of BNS 2023 defining murder and prescribing capital punishment or life imprisonment."
+  },
+  {
+    "legacy_act": "Indian Penal Code, 1860",
+    "legacy_act_short": "IPC",
+    "legacy_section": "420",
+    "new_act": "Bharatiya Nyaya Sanhita, 2023",
+    "new_act_short": "BNS",
+    "new_section": "318",
+    "title": "Cheating and dishonestly inducing delivery of property",
+    "explanation": "IPC Section 420 corresponds to Section 318 of BNS 2023 governing cheating and fraudulent inducement."
+  },
+  {
+    "legacy_act": "Code of Criminal Procedure, 1973",
+    "legacy_act_short": "CrPC",
+    "legacy_section": "438",
+    "new_act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+    "new_act_short": "BNSS",
+    "new_section": "482",
+    "title": "Direction for grant of bail to person apprehending arrest (Anticipatory Bail)",
+    "explanation": "CrPC Section 438 corresponds to Section 482 of BNSS 2023 governing anticipatory bail directions."
+  },
+  {
+    "legacy_act": "Code of Criminal Procedure, 1973",
+    "legacy_act_short": "CrPC",
+    "legacy_section": "439",
+    "new_act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+    "new_act_short": "BNSS",
+    "new_section": "483",
+    "title": "Special powers of High Court or Court of Session regarding bail",
+    "explanation": "CrPC Section 439 corresponds to Section 483 of BNSS 2023 governing High Court and Sessions regular bail powers."
+  },
+  {
+    "legacy_act": "Indian Penal Code, 1860",
+    "legacy_act_short": "IPC",
+    "legacy_section": "406",
+    "new_act": "Bharatiya Nyaya Sanhita, 2023",
+    "new_act_short": "BNS",
+    "new_section": "316",
+    "title": "Punishment for criminal breach of trust",
+    "explanation": "IPC Section 406 corresponds to Section 316 of BNS 2023 governing criminal breach of trust penalties."
+  },
+  {
+    "legacy_act": "Code of Criminal Procedure, 1973",
+    "legacy_act_short": "CrPC",
+    "legacy_section": "144",
+    "new_act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+    "new_act_short": "BNSS",
+    "new_section": "163",
+    "title": "Power to issue order in urgent cases of nuisance or apprehended danger",
+    "explanation": "CrPC Section 144 corresponds to Section 163 of BNSS 2023 for executive orders preventing breach of peace."
+  },
+  {
+    "legacy_act": "Indian Evidence Act, 1872",
+    "legacy_act_short": "IEA",
+    "legacy_section": "65B",
+    "new_act": "Bharatiya Sakshya Adhiniyam, 2023",
+    "new_act_short": "BSA",
+    "new_section": "63",
+    "title": "Admissibility of electronic records",
+    "explanation": "IEA Section 65B certificate requirements correspond to Section 63 of BSA 2023 regarding electronic record proofs."
+  }
+]

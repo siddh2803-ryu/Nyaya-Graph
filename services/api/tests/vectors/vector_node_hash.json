@@ -1,0 +1,16 @@
+{
+  "genesis": {
+    "merkle_root_hex": "715ccc1bb44866ba11900b845fa7edc4b10ff409219a1b7ee433e8d384d7e654",
+    "parent_node_hash_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "state_effect": "INTERIM_STAY_GRANTED",
+    "issued_at_iso": "2026-10-12T10:30:00Z",
+    "expected_node_hash_hex": "7157fa2f86a3367556cdd41a859df8426a2239c87186ab360d16c6cb6a9670c7"
+  },
+  "child": {
+    "merkle_root_hex": "96149c2d69c8f2196ebc37f8099ba712d8bb47b2d5338bf323b96ae9854fd5e5",
+    "parent_node_hash_hex": "7157fa2f86a3367556cdd41a859df8426a2239c87186ab360d16c6cb6a9670c7",
+    "state_effect": "STAY_VACATED",
+    "issued_at_iso": "2026-10-18T10:30:00Z",
+    "expected_node_hash_hex": "574ea3afb1fb481134d81c3efc9b04a567ca26d650b32c24463c217ee6bdeceb"
+  }
+}

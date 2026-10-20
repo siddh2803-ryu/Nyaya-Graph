@@ -1,0 +1,51 @@
+[
+  {
+    "leaf_count": 1,
+    "leaf_hashes_hex": [
+      "1af94efddbfa0fb04afd08b332466919571a4a22cc57dd0c9c1bf8bf0cfa210c"
+    ],
+    "expected_root_hex": "1af94efddbfa0fb04afd08b332466919571a4a22cc57dd0c9c1bf8bf0cfa210c"
+  },
+  {
+    "leaf_count": 2,
+    "leaf_hashes_hex": [
+      "1af94efddbfa0fb04afd08b332466919571a4a22cc57dd0c9c1bf8bf0cfa210c",
+      "d2ecd961177a78cb64518260cb6ae71252d55d2a95ea8160383eb8fab301e0cc"
+    ],
+    "expected_root_hex": "96149c2d69c8f2196ebc37f8099ba712d8bb47b2d5338bf323b96ae9854fd5e5"
+  },
+  {
+    "leaf_count": 3,
+    "leaf_hashes_hex": [
+      "1af94efddbfa0fb04afd08b332466919571a4a22cc57dd0c9c1bf8bf0cfa210c",
+      "d2ecd961177a78cb64518260cb6ae71252d55d2a95ea8160383eb8fab301e0cc",
+      "0e0a86f96676c15f20191cdb6cce9e52451be398f4543d0039caef9d903360a5"
+    ],
+    "expected_root_hex": "f010dc59627f158daa9ce3705633c127d877909c796ae314a40762a5569db519"
+  },
+  {
+    "leaf_count": 5,
+    "leaf_hashes_hex": [
+      "1af94efddbfa0fb04afd08b332466919571a4a22cc57dd0c9c1bf8bf0cfa210c",
+      "d2ecd961177a78cb64518260cb6ae71252d55d2a95ea8160383eb8fab301e0cc",
+      "0e0a86f96676c15f20191cdb6cce9e52451be398f4543d0039caef9d903360a5",
+      "132d73d9da39e199eb9fb23e71a99edd0429964d0f827c529cfd3621bb89cc02",
+      "98828f563aa035aad553d00360bd291494eb0e66f3edee76f12c3accf91e81d7"
+    ],
+    "expected_root_hex": "715ccc1bb44866ba11900b845fa7edc4b10ff409219a1b7ee433e8d384d7e654"
+  },
+  {
+    "leaf_count": 8,
+    "leaf_hashes_hex": [
+      "1af94efddbfa0fb04afd08b332466919571a4a22cc57dd0c9c1bf8bf0cfa210c",
+      "d2ecd961177a78cb64518260cb6ae71252d55d2a95ea8160383eb8fab301e0cc",
+      "0e0a86f96676c15f20191cdb6cce9e52451be398f4543d0039caef9d903360a5",
+      "132d73d9da39e199eb9fb23e71a99edd0429964d0f827c529cfd3621bb89cc02",
+      "98828f563aa035aad553d00360bd291494eb0e66f3edee76f12c3accf91e81d7",
+      "f085f4973d4d3f10cb89d5f5d8ab50f196224c05002c3ea77bc643e06d2a6fce",
+      "4482f9cb155de0fce1f63903309c38a0219cfca868c97ff63d94e06ac3b7ede8",
+      "d345de5c1c6da4b952efaef458e5ea4d9d0be6efaadb4650d83accef267fa811"
+    ],
+    "expected_root_hex": "68043085df2f843683b884a20fe24a961e2413aab315da775807cbf8564013a3"
+  }
+]
