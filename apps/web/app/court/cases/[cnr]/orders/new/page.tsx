@@ -203,7 +203,7 @@ export default function NewOrderPage({ params }: { params: Promise<{ cnr: string
               </label>
               {existingOrders.length === 0 ? (
                 <div className="p-2.5 bg-surface-50 border border-border-200 rounded-input text-xs font-mono text-text-600">
-                  First Order of Case (Genesis — No Parent)
+                  First Order of Case (Genesis: No Parent)
                 </div>
               ) : (
                 <select

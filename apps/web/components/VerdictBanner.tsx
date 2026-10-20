@@ -84,7 +84,7 @@ export function VerdictBanner({
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-1.5">
-              <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border uppercase tracking-wider ${badgeColor}`}>
+              <span className={`text-xs font-bold px-2.5 py-0.5 rounded border uppercase tracking-wider ${badgeColor}`}>
                 VERDICT: {verdict}
               </span>
               {reasonCodes.map((code) => (

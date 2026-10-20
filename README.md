@@ -1,7 +1,7 @@
 # NyayaGraph (LexVault)
 
 > **Judicial Document Integrity & Temporal Enforcement Platform**  
-> *Single Source of Truth: PRD v3 (Reforged '26 BPIT Delhi — Team Eclipse)*
+> *Single Source of Truth: PRD v3 (Reforged '26 BPIT Delhi, Team Eclipse)*
 
 NyayaGraph enables anyone to verify, in **under 3 seconds**, whether an Indian court order is genuine down to the exact word and whether it remains legally in force.
 

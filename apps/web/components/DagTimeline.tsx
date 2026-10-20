@@ -70,13 +70,13 @@ export function DagTimeline({
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "IN_FORCE":
-        return <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-verdict-green/15 text-verdict-green border border-verdict-green/30">IN FORCE</span>;
+        return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-verdict-green/15 text-verdict-green border border-verdict-green/30">IN FORCE</span>;
       case "MODIFIED":
-        return <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-verdict-amberBg text-verdict-amber border border-verdict-amber/30">MODIFIED</span>;
+        return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-verdict-amberBg text-verdict-amber border border-verdict-amber/30">MODIFIED</span>;
       case "VACATED":
-        return <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-verdict-red/15 text-verdict-red border border-verdict-red/30">VACATED</span>;
+        return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-verdict-red/15 text-verdict-red border border-verdict-red/30">VACATED</span>;
       case "DISPOSED":
-        return <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-ink-700/15 text-ink-700 border border-ink-700/30">DISPOSED</span>;
+        return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-ink-700/15 text-ink-700 border border-ink-700/30">DISPOSED</span>;
       default:
         return null;
     }

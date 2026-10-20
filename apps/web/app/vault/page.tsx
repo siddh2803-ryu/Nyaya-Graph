@@ -83,7 +83,7 @@ export default function LawyerVaultPage() {
                 <span className="font-mono text-xs font-semibold text-ink-900">
                   DLHC01-048291-2026
                 </span>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-verdict-amberBg text-verdict-amber font-medium">
+                <span className="text-[10px] px-2 py-0.5 rounded bg-verdict-amberBg text-verdict-amber font-medium font-mono">
                   STAY_VACATED
                 </span>
               </div>
@@ -91,7 +91,7 @@ export default function LawyerVaultPage() {
                 Ramesh Kumar vs. MCD &amp; Ors.
               </div>
               <div className="text-[11px] text-verdict-red font-medium mt-0.5">
-                Note: Order #101 vacated by Order #103 — stay is no longer enforceable
+                Note: Order #101 vacated by Order #103; stay is no longer enforceable
               </div>
             </div>
 

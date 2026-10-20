@@ -57,7 +57,7 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="font-mono text-sm font-bold text-ink-900">{o.order_id}</span>
-              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+              <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
                 s?.status === "IN_FORCE"
                   ? "bg-verdict-green/15 text-verdict-green border border-verdict-green/30"
                   : s?.status === "VACATED"

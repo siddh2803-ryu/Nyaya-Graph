@@ -200,7 +200,7 @@ export default function VerifyPage() {
     <div className="max-w-5xl mx-auto px-4 py-8 md:py-12">
       {/* Header */}
       <div className="text-center mb-8">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-verdict-green/10 text-verdict-green text-xs font-semibold mb-3 border border-verdict-green/20">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-verdict-green/10 text-verdict-green text-xs font-semibold mb-3 border border-verdict-green/20">
           <ShieldCheck className="w-3.5 h-3.5" />
           Public Verification Surface (No Login Required)
         </div>
@@ -256,7 +256,7 @@ export default function VerifyPage() {
             aria-label="Upload PDF for verification"
           />
 
-          <div className="w-16 h-16 rounded-full bg-brass-600/10 text-brass-600 flex items-center justify-center mx-auto mb-4">
+          <div className="w-14 h-14 rounded-input bg-brass-600/10 text-brass-600 flex items-center justify-center mx-auto mb-4">
             <UploadCloud className="w-8 h-8" />
           </div>
 

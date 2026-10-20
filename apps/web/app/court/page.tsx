@@ -98,7 +98,7 @@ export default function CourtPortalPage() {
             <span>COURT ISSUANCE SURFACE</span>
           </div>
           <h1 className="text-2xl font-serif font-bold text-ink-900">
-            Delhi High Court — Division Bench IV
+            Delhi High Court: Division Bench IV
           </h1>
           <p className="text-xs text-text-600 mt-1">
             Case registry filtered by bench: <strong className="text-text-900 font-mono">DLHC-DB-04</strong>
@@ -134,7 +134,7 @@ export default function CourtPortalPage() {
                     <span className="font-mono text-xs font-bold text-ink-900">
                       {c.case_cnr}
                     </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-surface-50 border border-border-200 font-medium font-mono text-ink-900">
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-surface-50 border border-border-200 font-medium font-mono text-ink-900">
                       {c.current_legal_state}
                     </span>
                   </div>

@@ -58,7 +58,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ cnr: stri
             <span className="font-mono text-xs font-bold text-brass-600">
               {caseData.case_cnr}
             </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-surface-50 border border-border-200 font-semibold text-ink-900">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-50 border border-border-200 font-semibold text-ink-900">
               {caseData.current_legal_state}
             </span>
           </div>
@@ -115,10 +115,10 @@ export default function CaseDetailPage({ params }: { params: Promise<{ cnr: stri
                       >
                         {d.order_id}
                       </Link>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-surface-50 border border-border-200 font-semibold text-ink-900">
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-50 border border-border-200 font-semibold text-ink-900">
                         {d.state_effect}
                       </span>
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
                         d.derived_status === "IN_FORCE"
                           ? "bg-verdict-green/15 text-verdict-green"
                           : d.derived_status === "VACATED"
