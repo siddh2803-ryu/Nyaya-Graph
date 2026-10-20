@@ -6,6 +6,7 @@ DAG-04, DAG-05, and DAG-06 without updating database rows.
 """
 
 from typing import Any, Dict, List, Optional, Set
+from sqlalchemy import text
 from app.dag.rules import DerivedStatus, StateEffect, STAY_CHAIN_EFFECTS
 
 
@@ -179,3 +180,43 @@ def compute_case_state(orders: List[OrderNode]) -> Dict[str, Any]:
         "current_legal_state": head.state_effect.value,
         "head_order_id": head.order_id,
     }
+
+
+def get_case_order_nodes(db, case_cnr: str) -> List[OrderNode]:
+    """Load all orders for a case as OrderNodes with parents."""
+    order_rows = db.execute(
+        text("""
+            SELECT order_id, case_cnr, bench_id, state_effect, merkle_root,
+                   parent_node_hash, node_hash, issued_at, issued_by
+            FROM orders WHERE case_cnr = :cnr
+            ORDER BY issued_at ASC, order_id ASC
+        """),
+        {"cnr": case_cnr}
+    ).mappings().all()
+
+    parent_rows = db.execute(
+        text("""
+            SELECT op.order_id, op.parent_order_id 
+            FROM order_parents op
+            JOIN orders o ON o.order_id = op.order_id
+            WHERE o.case_cnr = :cnr
+        """),
+        {"cnr": case_cnr}
+    ).mappings().all()
+
+    parents_map: Dict[str, List[str]] = {}
+    for pr in parent_rows:
+        parents_map.setdefault(pr["order_id"], []).append(pr["parent_order_id"])
+
+    return [
+        OrderNode(
+            order_id=r["order_id"],
+            case_cnr=r["case_cnr"],
+            state_effect=r["state_effect"],
+            issued_at=r["issued_at"],
+            parent_order_ids=parents_map.get(r["order_id"], []),
+            merkle_root=r["merkle_root"],
+            node_hash=r["node_hash"],
+        )
+        for r in order_rows
+    ]

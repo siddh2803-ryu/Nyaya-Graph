@@ -44,6 +44,8 @@ out/
 # Runtime order artifacts
 data/orders/*.pdf
 !data/orders/.gitkeep
+data/fixtures/*.pdf
+!data/fixtures/.gitkeep
 
 # OS / IDE
 .DS_Store

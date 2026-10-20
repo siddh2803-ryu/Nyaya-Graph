@@ -44,6 +44,7 @@ def generate_stamped_order_pdf(
     signature_b64: str,
     clauses: List[Dict[str, Any]],  # Each item: {index, type, display_text, salt, leaf_hash, redacted?}
     is_redacted_export: bool = False,
+    qr_image_bytes_override: Optional[bytes] = None,
 ) -> bytes:
     """
     Generate an official stamped PDF with embedded QR code and XMP manifest.
@@ -89,9 +90,12 @@ def generate_stamped_order_pdf(
         operative_clause=operative_clause,
     )
 
-    # Generate QR Image
-    qr_img = generate_qr_image(qr_string)
-    qr_png_bytes = qr_image_to_bytes(qr_img, format="PNG")
+    # Generate QR Image or use override
+    if qr_image_bytes_override:
+        qr_png_bytes = qr_image_bytes_override
+    else:
+        qr_img = generate_qr_image(qr_string)
+        qr_png_bytes = qr_image_to_bytes(qr_img, format="PNG")
 
     # Start page 1
     page = doc.new_page(width=PAGE_WIDTH, height=PAGE_HEIGHT)

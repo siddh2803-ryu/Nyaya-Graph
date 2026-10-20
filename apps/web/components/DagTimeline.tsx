@@ -25,19 +25,48 @@ export interface DagEdgeItem {
 
 interface DagTimelineProps {
   caseCnr: string;
-  currentLegalState: string;
-  nodes: DagNodeItem[];
+  currentLegalState?: string;
+  nodes?: DagNodeItem[];
   edges?: DagEdgeItem[];
   portalBase?: "/court" | "/vault";
+  activeOrderId?: string;
 }
 
 export function DagTimeline({
   caseCnr,
-  currentLegalState,
-  nodes,
-  edges = [],
+  currentLegalState = "UNKNOWN",
+  nodes: initialNodes,
+  edges: initialEdges = [],
   portalBase = "/court",
+  activeOrderId,
 }: DagTimelineProps) {
+  const [nodes, setNodes] = React.useState<DagNodeItem[]>(initialNodes || []);
+  const [edges, setEdges] = React.useState<DagEdgeItem[]>(initialEdges || []);
+  const [legalState, setLegalState] = React.useState(currentLegalState);
+
+  React.useEffect(() => {
+    if (initialNodes && initialNodes.length > 0) {
+      setNodes(initialNodes);
+      setEdges(initialEdges);
+      setLegalState(currentLegalState);
+      return;
+    }
+
+    if (caseCnr) {
+      fetch(`http://localhost:8000/api/cases/${caseCnr}/dag`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && data.nodes) {
+            setNodes(data.nodes);
+            setEdges(data.edges || []);
+            if (data.current_legal_state) {
+              setLegalState(data.current_legal_state);
+            }
+          }
+        })
+        .catch(() => {});
+    }
+  }, [caseCnr, initialNodes, initialEdges, currentLegalState]);
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "IN_FORCE":

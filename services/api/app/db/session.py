@@ -28,6 +28,11 @@ Base = declarative_base()
 def init_db():
     """Ensure database tables and initial schema exist."""
     Base.metadata.create_all(bind=engine)
+    try:
+        from app.db.models import install_derived_views
+        install_derived_views(engine)
+    except Exception:
+        pass
 
 
 def get_db():

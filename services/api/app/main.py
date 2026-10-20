@@ -18,14 +18,15 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from sqlalchemy import text
 
 from app.db.session import engine, SessionLocal, REPO_ROOT
-from app.db.models import Base
-from app.routers import session, admin, cases, orders
+from app.db.models import Base, install_derived_views
+from app.routers import session, admin, cases, orders, verify
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup: ensure tables exist
+    # Startup: ensure tables and views exist
     Base.metadata.create_all(bind=engine)
+    install_derived_views(engine)
 
     # Seed public bench keys to DB if present
     public_keys_file = REPO_ROOT / "seed" / "bench_keys_public.json"
@@ -118,6 +119,7 @@ app.include_router(session.router)
 app.include_router(admin.router)
 app.include_router(cases.router)
 app.include_router(orders.router)
+app.include_router(verify.router)
 
 
 @app.get("/")
