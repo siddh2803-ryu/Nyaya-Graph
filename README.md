@@ -30,6 +30,29 @@ NyayaGraph closes this trust gap deterministically—without relying on guesswor
 
 ---
 
+## Online Fraud Vectors Prevented
+
+| Fraud Scenario | How Fraudsters Operate | How NyayaGraph Protects You |
+| :--- | :--- | :--- |
+| **Fake Court Order / "Digital Arrest" Notice** | Scammers send fabricated PDFs claiming arrest, asset freeze, or summons from a High Court | Rejects any PDF without a valid bench Ed25519 signature (`NOT_NYAYAGRAPH_DOCUMENT` / `SIGNATURE_INVALID`) |
+| **Altered Amount or Directive** | A real order PDF is edited to change `₹5,00,000` to `₹50,000` or alter bail/stay conditions | Recomputes RFC 6962 leaf hashes (`c14n-v1`) and highlights the exact tampered clause and word diff (`TAMPERED`) |
+| **Stale / Vacated Order Replay** | Presenting an authentic earlier stay/injunction order after it was later vacated or disposed | Evaluates the append-only Case-State DAG and flags the order as `RED` (`SUPERSEDED`) or `AMBER` (`MODIFIED`) |
+| **QR-Swap Attack** | Copying a genuine QR stamp from Order A onto fraudulent text from Order B | Cross-validates QR `order_id` and `merkle_root` against the XMP manifest and clause leaves (`TAMPERED`) |
+| **Compromised / Revoked Key** | Issuing orders using a bench signing key after its revocation timestamp | Checks `bench_keys` registry status and `revoked_at <= issued_at` (`KEY_REVOKED`) |
+| **Metadata Stripping** | Re-saving a legitimate PDF to strip XMP metadata | Reconstructs visible clauses from the PDF text stream and validates against the signed QR root |
+
+---
+
+## Verification Verdicts & Reason Codes
+
+The deterministic verification pipeline (`services/api/app/verify/verifier.py`) outputs one of three verdicts:
+
+- `GREEN` — `VERIFIED_IN_FORCE`: Valid Ed25519 bench signature, intact RFC 6962 Merkle root (including valid redacted copies), and currently `IN_FORCE` in the Case-State DAG.
+- `AMBER` — `MODIFIED` or `STATUS_UNKNOWN_OFFLINE`: Cryptographically authentic and untampered, but subsequently modified by a later order (or status registry offline).
+- `RED` — `TAMPERED`, `SUPERSEDED`, `SIGNATURE_INVALID`, `KEY_REVOKED`, or `NOT_NYAYAGRAPH_DOCUMENT`: Forged, altered, signed by a revoked/unknown key, or legally vacated/disposed.
+
+---
+
 ## Architecture Overview
 
 ```
@@ -136,3 +159,58 @@ The persistent top bar provides instant, 1-click role switching without password
 * **Advocate**: Adv. Priya Sharma (`ADV-DL-4410`) ➔ `/vault`
 * **Forensic Verifier**: Public surface (no login required) ➔ `/verify`
 * **Platform Admin**: System Administrator ➔ `/admin`
+
+---
+
+## Seeding Demo Data & Fraud Test Fixtures
+
+Populate the local database with realistic court cases, signed orders, and 12 adversarial fraud-detection PDF fixtures (`F01`–`F12` in `data/fixtures/`):
+
+```bash
+make seed       # Loads bench keys, actors, and demo cases into the DB
+make fixtures   # Generates F01–F12 PDFs covering tampering, QR swap, revocation, and supersession
+```
+
+---
+
+## Core API Endpoints
+
+| Method & Path | Purpose |
+| :--- | :--- |
+| `POST /api/verify` | Verify an uploaded PDF in volatile memory (`GREEN` / `AMBER` / `RED` + clause diffs) |
+| `GET /api/public/orders/{id}/status` | Query current derived enforceability status for an order |
+| `GET /api/public/bench-keys` | Fetch registered bench Ed25519 public keys and revocation metadata |
+| `GET /api/cases` / `POST /api/cases` | List or create judicial cases (CNR-indexed) |
+| `GET /api/cases/{cnr}/dag` | Retrieve the append-only Case-State DAG for a case |
+| `GET /api/cases/{cnr}/integrity` | Validate hash-chain integrity across all nodes in a case DAG |
+| `POST /api/cases/{cnr}/orders` | Issue a new signed order node linked to its parent DAG hash |
+| `GET /api/orders/{order_id}/pdf` | Download stamped PDF (supports selective-disclosure redaction) |
+| `GET /api/health` | Service health check |
+
+---
+
+## Documentation
+
+* [Online Fraud Detection & Fixture Guide](docs/FRAUD_DETECTION.md) — Detailed breakdown of the 12 fraud-verification fixtures (`F01`–`F12`) and deterministic verdict rules.
+* [Cryptographic Architecture & API Spec](docs/ARCHITECTURE.md) — `c14n-v1` canonicalization, RFC 6962 Merkle proofs, Ed25519 signing, XMP/QR dual embedding, and DAG traversal.
+* [Contributing Guidelines](CONTRIBUTING.md) — Development workflow, testing checks, and commit guidelines.
+* [Security Policy](SECURITY.md) — Threat model, key custody boundaries, and responsible vulnerability disclosure.
+
+---
+
+## Roadmap
+
+Planned enhancements for upcoming iterations on [`siddh2803-ryu/Nyaya-Graph`](https://github.com/siddh2803-ryu/Nyaya-Graph):
+
+- [ ] **QR-Only Mobile Scan Flow**: Instant verification directly from scanned QR payloads (`POST /api/verify` QR mode) for citizens without the original PDF file.
+- [ ] **Fraud Alert & Scam Pattern Classifier**: Heuristic flagging of common "digital arrest" and impersonation phrasing in non-NyayaGraph PDFs.
+- [ ] **External Court Registry Sync**: Pluggable adapter interface for syncing public bench keys and revocation lists across multiple High Courts.
+- [ ] **Batch Compliance Verification**: Bulk CSV/PDF verification endpoint and reporting dashboard for banks, registrars, and compliance teams.
+- [ ] **Offline CLI Verifier**: Standalone Python CLI tool for verifying NyayaGraph PDFs in air-gapped environments against exported public bench keys.
+
+---
+
+## Author & License
+
+Maintained by **[siddh2803-ryu](https://github.com/siddh2803-ryu)** at **[https://github.com/siddh2803-ryu/Nyaya-Graph](https://github.com/siddh2803-ryu/Nyaya-Graph)**.  
+Licensed under the [MIT License](LICENSE).
