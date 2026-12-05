@@ -1,7 +1,13 @@
 {
   "name": "nyayagraph-web",
   "version": "0.1.0",
+  "description": "Anti-fraud judicial document verification and temporal enforcement frontend for NyayaGraph",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/siddh2803-ryu/Nyaya-Graph.git"
+  },
+  "author": "siddh2803-ryu",
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",
