@@ -18,9 +18,9 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-xs text-border-200/80 leading-relaxed font-sans">
-              Judicial document integrity and temporal enforceability platform for Indian courts.
-              Enables deterministic tamper detection down to the exact word and instantaneous
-              case-state verification across append-only judicial directed acyclic graphs.
+              Anti-fraud judicial document verification platform helping citizens, advocates, and
+              institutions detect forged court orders, tampered clauses, and superseded directives
+              across append-only judicial directed acyclic graphs.
             </p>
             <div className="flex items-center gap-2 pt-1 text-[11px] text-border-200/60 font-mono">
               <Lock className="w-3.5 h-3.5 text-brass-600" />
@@ -140,10 +140,18 @@ export function Footer() {
         <div className="pt-8 border-t border-ink-700/80 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-border-200/70">
           <div className="flex flex-wrap items-center gap-4">
             <span>
-              &copy; {new Date().getFullYear()} NyayaGraph Systems. All rights reserved.
+              &copy; {new Date().getFullYear()} NyayaGraph · Built by{" "}
+              <a
+                href="https://github.com/siddh2803-ryu/Nyaya-Graph"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-surface-0 transition-colors"
+              >
+                siddh2803-ryu
+              </a>
             </span>
             <span className="text-border-200/40">|</span>
-            <span>High Court of Delhi Electronic Records Framework</span>
+            <span>Anti-Fraud Document Verification Framework</span>
           </div>
 
           <div className="flex items-center gap-4 font-mono text-[11px]">
